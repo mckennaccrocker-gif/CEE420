@@ -377,7 +377,8 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
   color: var(--navy);
 }
 
-.list-search input {
+.list-search input,
+.list-search select {
   width: 100%;
   border: 1px solid var(--line);
   background: #fff;

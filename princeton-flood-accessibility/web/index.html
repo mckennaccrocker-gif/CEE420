@@ -8,7 +8,7 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <div id="banner" role="note">Each mark is a chosen rise already computed, not Hurricane Ida and not a forecast.</div>
+  <div id="banner" role="note">Each mark is a chosen rise already computed, not Hurricane Ida's flood and not a forecast.</div>
   <header>
     <div class="mast">
       <p class="kicker">Municipality of Princeton, New Jersey</p>
@@ -20,6 +20,16 @@
   <div class="page">
     <div class="warning-split">
     <div class="warning-lists">
+    <section class="answer past-events" aria-label="Past events">
+      <label class="list-search" for="past-event">Past events
+        <select id="past-event">
+          <option value="ida">Hurricane Ida</option>
+        </select>
+      </label>
+      <p id="past-rainfall" class="hint">The rainfall increase is not estimated.</p>
+      <p id="climate-context" class="hint">El Niño and La Niña are climate context only. They do not change the rise or which roads close.</p>
+    </section>
+
     <section class="rise-panel answer" aria-label="How high the water is set">
       <h2>How high the water is set</h2>
       <div class="rise">

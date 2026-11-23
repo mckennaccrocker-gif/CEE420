@@ -64,9 +64,18 @@ let lastPlaceAt = 0;
 let routePickOn = false;
 let focusedRouteBox = null;
 
+const CHOSEN_RISE_BANNER = "Each mark is a chosen rise already computed, not Hurricane Ida's flood and not a forecast.";
+
+function keepSavedRise() {
+  document.getElementById("banner").textContent = CHOSEN_RISE_BANNER;
+  const slider = document.getElementById("stage-slider");
+  if (slider && summary) setStage(nearestStageId(slider.value));
+}
+
 document.getElementById("stage-slider").addEventListener("input", (event) => {
   setStage(nearestStageId(event.target.value));
 });
+document.getElementById("past-event").addEventListener("change", keepSavedRise);
 document.getElementById("search").addEventListener("submit", (event) => {
   event.preventDefault();
   findRoad(document.getElementById("road-query").value);
@@ -108,7 +117,7 @@ Promise.all([
   fema = femaPayload;
   femaZones = zonePayload;
   prepareRouting(routingPayload);
-  document.getElementById("banner").textContent = "Each mark is a chosen rise already computed, not Hurricane Ida and not a forecast.";
+  document.getElementById("banner").textContent = CHOSEN_RISE_BANNER;
   drawLegend();
   drawMap(boundaryPayload);
   setStage("0.25");
