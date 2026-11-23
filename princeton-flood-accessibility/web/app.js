@@ -48,6 +48,9 @@ let stage = "0.25";
 let selected = null;
 let roadLayer = null;
 let femaLayer = null;
+let idaMarks = null;
+let idaMarkLayer = null;
+let idaMarksFitted = false;
 let map = null;
 let highlighted = [];
 let routeMarks = [];
@@ -70,6 +73,7 @@ function keepSavedRise() {
   document.getElementById("banner").textContent = CHOSEN_RISE_BANNER;
   const slider = document.getElementById("stage-slider");
   if (slider && summary) setStage(nearestStageId(slider.value));
+  setIdaMarksVisible(false);
 }
 
 document.getElementById("stage-slider").addEventListener("input", (event) => {
@@ -111,7 +115,8 @@ Promise.all([
   fetch("data/fema.json").then((response) => response.json()),
   fetch("data/fema-zones.geojson").then((response) => response.json()),
   fetch("data/routing.json").then((response) => response.json()),
-]).then(([summaryPayload, roadPayload, boundaryPayload, femaPayload, zonePayload, routingPayload]) => {
+  fetch("data/ida-hwm.geojson").then((response) => response.json()),
+]).then(([summaryPayload, roadPayload, boundaryPayload, femaPayload, zonePayload, routingPayload, hwmPayload]) => {
   summary = summaryPayload;
   roads = roadPayload;
   fema = femaPayload;
@@ -120,6 +125,8 @@ Promise.all([
   document.getElementById("banner").textContent = CHOSEN_RISE_BANNER;
   drawLegend();
   drawMap(boundaryPayload);
+  buildIdaMarks(hwmPayload);
+  setIdaMarksVisible(true);
   setStage("0.25");
 }).catch((error) => {
   document.getElementById("banner").textContent = "The dashboard data did not load. " + error;
@@ -147,6 +154,81 @@ function drawLegend() {
   townLabel.textContent = "Princeton boundary";
   town.append(townSwatch, townLabel);
   root.append(town);
+  const marks = document.createElement("div");
+  marks.id = "hwm-legend";
+  marks.className = "legend-row";
+  const markSwatch = document.createElement("span");
+  markSwatch.className = "swatch mark-swatch";
+  const markLabel = document.createElement("span");
+  markLabel.textContent = "Surveyed high-water marks outside Princeton";
+  marks.append(markSwatch, markLabel);
+  root.append(marks);
+}
+
+function showHighWaterMark(props) {
+  const title = props.waterbody || props.site || "High-water mark";
+  const height = props.height_above_ground_ft;
+  const line = height == null
+    ? "This row has no published height above ground."
+    : "Published height above ground: " + height + " ft.";
+  const place = [props.site, props.county].filter(Boolean).join(". ");
+  showBlurb(title, "Surveyed high-water mark outside Princeton.", [place, line, "Not a road depth."]);
+}
+
+function buildIdaMarks(collection) {
+  idaMarks = collection;
+  if (!map.getPane("hwm")) {
+    map.createPane("hwm");
+    map.getPane("hwm").style.zIndex = 660;
+  }
+  idaMarkLayer = L.layerGroup();
+  (collection.features || []).forEach((feature) => {
+    const coords = feature.geometry && feature.geometry.coordinates;
+    if (!coords) return;
+    const marker = L.circleMarker([coords[1], coords[0]], {
+      pane: "hwm",
+      radius: 6,
+      color: "#102033",
+      weight: 2,
+      fillColor: "#f4e4c4",
+      fillOpacity: 0.95,
+    });
+    marker.on("click", (event) => {
+      L.DomEvent.stop(event);
+      showHighWaterMark(feature.properties || {});
+    });
+    marker.addTo(idaMarkLayer);
+  });
+}
+
+function setIdaMarksVisible(fit) {
+  const show = document.getElementById("past-event").value === "ida";
+  const label = document.getElementById("hwm-layer-label");
+  const legend = document.getElementById("hwm-legend");
+  if (label) label.hidden = !show;
+  if (legend) legend.hidden = !show;
+  if (!map || !idaMarkLayer) return;
+  if (!show) {
+    if (map.hasLayer(idaMarkLayer)) map.removeLayer(idaMarkLayer);
+    return;
+  }
+  if (!map.hasLayer(idaMarkLayer)) idaMarkLayer.addTo(map);
+  if (!fit || idaMarksFitted || !roadLayer) return;
+  idaMarksFitted = true;
+  const view = roadLayer.getBounds();
+  const south = view.getSouth() - 0.04;
+  const north = view.getNorth() + 0.04;
+  const west = view.getWest() - 0.04;
+  const east = view.getEast() + 0.04;
+  (idaMarks.features || []).forEach((feature) => {
+    const coords = feature.geometry && feature.geometry.coordinates;
+    if (!coords) return;
+    const lon = coords[0];
+    const lat = coords[1];
+    if (lat >= south && lat <= north && lon >= west && lon <= east) view.extend([lat, lon]);
+  });
+  settleMap();
+  map.fitBounds(view, { padding: [28, 28], animate: false });
 }
 
 function drawMap(boundary) {

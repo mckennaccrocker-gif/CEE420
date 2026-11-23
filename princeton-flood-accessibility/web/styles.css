@@ -512,6 +512,14 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
   box-shadow: 0 -2px 0 #ffffff;
 }
 
+.swatch.mark-swatch {
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: #f4e4c4;
+  border: 2px solid #102033;
+}
+
 .roads-block { max-width: 46rem; }
 
 .summary-roads {

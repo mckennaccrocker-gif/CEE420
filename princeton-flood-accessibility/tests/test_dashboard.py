@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import csv
 import json
 from http.client import HTTPConnection
 from pathlib import Path
@@ -165,6 +166,29 @@ def test_roads_are_not_marked_as_ida(project_root: Path) -> None:
     assert all(feature["properties"]["hurricane_ida_depth"] is False for feature in collection["features"])
 
 
+def test_ida_marks_are_the_published_points(project_root: Path) -> None:
+    csv_path = project_root / "data" / "raw" / "usgs_ida_nj_high_water_marks_2021.csv"
+    rows = list(csv.DictReader(csv_path.read_text(encoding="utf-8-sig").splitlines()))
+    layer = json.loads((project_root / "web" / "data" / "ida-hwm.geojson").read_text(encoding="utf-8"))
+    assert layer["joined_to_roads"] is False
+    assert layer["n"] == 139
+    assert len(layer["features"]) == len(rows) == 139
+    assert layer["height_above_ground_unit"] == "ft"
+    published = {row["hwm_id"]: row for row in rows}
+    for feature in layer["features"]:
+        row = published[feature["properties"]["hwm_id"]]
+        lon, lat = feature["geometry"]["coordinates"]
+        assert lon == float(row["longitude_dd"])
+        assert lat == float(row["latitude_dd"])
+        raw_height = row["height_above_gnd"].strip()
+        expected = float(raw_height) if raw_height else None
+        assert feature["properties"]["height_above_ground_ft"] == expected
+        assert "road" not in feature["properties"]
+    beden = next(feature for feature in layer["features"] if feature["properties"]["hwm_id"] == "41420")
+    assert beden["properties"]["waterbody"] == "Beden Brook"
+    assert beden["properties"]["height_above_ground_ft"] == 7.3
+
+
 def test_unverified_place_is_not_scored() -> None:
     places = [
         {
@@ -245,6 +269,8 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert '<option value="ida">Hurricane Ida</option>' in html
         assert "The rainfall increase is not estimated." in html
         assert "El Niño and La Niña are climate context only. They do not change the rise or which roads close." in html
+        assert "Surveyed high-water marks outside Princeton, not Ida's flood on Princeton roads." in html
+        assert "DOI 10.5066/P9IWCH6T" in html
         assert "What this is" not in html
         assert "Affected means assumed closed" not in html
         assert "Early warning" in html
@@ -307,6 +333,9 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "function showScenarioSummary" in script
         assert 'setStage("0.25")' in script
         assert "function keepSavedRise" in script
+        assert "function showHighWaterMark" in script
+        assert "Not a road depth." in script
+        assert "height_above_ground_ft" in script
         assert "setStage(nearestStageId(slider.value))" in script
         assert "Affected / do not use" in script
         assert "still open" in script
