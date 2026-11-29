@@ -4,7 +4,7 @@ Princeton, New Jersey flood-exposure and road-accessibility project. Stage 1 is 
 
 The depth values 0.10 m and 0.30 m in `config/settings.yaml` are preliminary assumptions, not official NJDOT, FEMA, or Princeton closure standards, and they are not Hurricane Ida observations. Stage 2 only labels them. Stage 3 uses the same cuts to decide which centerlines leave the routable graph. That decision is still an assumption.
 
-A plain-language briefing for Princeton municipal staff is in [docs/municipal-briefing.md](docs/municipal-briefing.md). A one-page walkthrough of the dashboard is in [docs/demo-script.md](docs/demo-script.md).
+The reproduction guide is [docs/REPRODUCE.md](docs/REPRODUCE.md). Follow that file to rebuild the website from a clone. A plain-language briefing for Princeton municipal staff is in [docs/municipal-briefing.md](docs/municipal-briefing.md). A one-page walkthrough of the dashboard is in [docs/demo-script.md](docs/demo-script.md).
 
 ## What is already true about flood data
 
@@ -46,10 +46,14 @@ python3 scripts/validate_ida.py
 python3 scripts/bridge_decks.py
 python3 scripts/fema_overlay.py
 python3 scripts/njogis_roads.py
+python3 scripts/export_static_site.py
+python3 scripts/export_ida_hwm.py
 python3 scripts/dashboard.py
 python3 scripts/check_raster_coverage.py /path/to/chaddsford_depth_grid.tif
 python3 -m pytest
 ```
+
+`export_static_site.py` rewrites the JSON and GeoJSON under `web/data/` from the saved results. `export_ida_hwm.py` rewrites `web/data/ida-hwm.geojson` from the committed USGS CSV. Neither script recomputes a depth. `web/index.html` is the page source. The full notes, including which committed file has no download script, are in [docs/REPRODUCE.md](docs/REPRODUCE.md).
 
 `dashboard.py` serves http://127.0.0.1:8765/ and does not interpolate the saved rises. The slider chooses one computed rise above the channel. It is not a forecast. A separate checkbox, off until checked, draws black dashes for the September 2021 news reports. Those dashes are not scenario depths. The side panel is a name check of those five roads, not a validation, and it does not score the scenario. `update_enso.py` refreshes the NOAA cache in `data/processed/enso_latest.json`. If NOAA is unreachable and a previous file exists, that observation and its date stay in place. `validate_ida.py` writes a qualitative comparison. It does not score the scenario.
 
@@ -82,6 +86,8 @@ The Pennsylvania GeoTIFFs are not in the repository. The committed coverage JSON
 | `scripts/bridge_decks.py` | Join NBI structures to the 20 bridge centerlines. Does not invent a deck elevation. |
 | `scripts/fema_overlay.py` | Regulatory FEMA flood zones. Does not rewrite scenario depths. |
 | `scripts/njogis_roads.py` | Compare NJOGIS centerlines with the OSM drive centerlines. Does not replace the graph. |
+| `scripts/export_static_site.py` | Rewrite `web/data/` from the saved results. Does not recompute a depth. |
+| `scripts/export_ida_hwm.py` | Rewrite `web/data/ida-hwm.geojson` from the committed USGS CSV. Does not join a mark to a road. |
 | `scripts/dashboard.py` | Serve the map at http://127.0.0.1:8765/. The flood-zone checkbox is on by default. The September 2021 news-report checkbox is off by default. |
 
 ## Outputs
