@@ -95,7 +95,7 @@ The Pennsylvania GeoTIFFs are not in the repository. The committed coverage JSON
 | `data/processed/princeton_drive_edges.geojson` | Directed edges in EPSG:4326. Summing `length_m` here double-counts two-way streets. Use `centerlines` for length. |
 | `data/processed/baseline_stats.json` | Counts, lengths, CRS, and file hashes from the run. |
 | `outputs/tables/baseline_road_stats.csv` | The same headline metrics. |
-| `outputs/maps/princeton_baseline_drive_network.png` | Baseline map. Red means an OSM bridge tag, not flooding. |
+| `outputs/maps/princeton_baseline_drive_network.png` | Baseline map at 600 dpi, 11 by 12 inches. Red means an OSM bridge tag, not flooding. |
 | `data/processed/ida_raster_coverage_check.json` | Header inspection of the Pennsylvania Ida grids and their distance to Princeton. |
 | `data/raw/usgs_3dep_princeton_10m.tif` | Resampled 3DEP bare-earth clip, about 10 m, EPSG:26918. Not a flood grid. |
 | `data/raw/nhd_princeton_channels.geojson` | NHD flowlines and Carnegie Lake used as the channel reference. |

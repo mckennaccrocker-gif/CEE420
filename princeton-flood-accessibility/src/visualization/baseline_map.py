@@ -13,6 +13,10 @@ from matplotlib.lines import Line2D
 
 from geospatial.crs import US_SURVEY_FOOT_M
 
+# Print figure: 11 by 12 inches at 600 dpi.
+_FIGURE_SIZE_IN = (11.0, 12.0)
+_FIGURE_DPI = 600
+
 # Draw minor roads first so arterial roads stay visible.
 _CLASS_STYLE: dict[str, tuple[str, float, str]] = {
     "service": ("#bdbdbd", 0.35, "Service"),
@@ -53,7 +57,7 @@ def save_baseline_map(
             f"Map CRS mismatch: boundary is {boundary.crs}, centerlines are {centerlines.crs}."
         )
 
-    figure, axis = plt.subplots(figsize=(11, 12))
+    figure, axis = plt.subplots(figsize=_FIGURE_SIZE_IN)
     boundary.plot(ax=axis, facecolor="#f4f4f4", edgecolor="#111111", linewidth=0.8, zorder=1)
     present: list[str] = []
     for road_class in _DRAW_ORDER:
@@ -110,7 +114,7 @@ def save_baseline_map(
         color="#444444",
     )
     path.parent.mkdir(parents=True, exist_ok=True)
-    figure.savefig(path, dpi=160, bbox_inches="tight", facecolor="white")
+    figure.savefig(path, dpi=_FIGURE_DPI, bbox_inches="tight", facecolor="white")
     plt.close(figure)
 
 
