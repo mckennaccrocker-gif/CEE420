@@ -79,7 +79,13 @@ def test_saved_network_matches_stats(project_root) -> None:
         "baseline map",
     )
     assert map_path.stat().st_size > 20_000
-    assert map_path.read_bytes().startswith(b"\x89PNG")
+    raw = map_path.read_bytes()
+    assert raw.startswith(b"\x89PNG")
+    # IHDR width and height. The figure is 11 by 12 inches at 600 dpi.
+    width = int.from_bytes(raw[16:20], "big")
+    height = int.from_bytes(raw[20:24], "big")
+    assert width >= 4500
+    assert height >= 5000
 
 
 def test_recorded_ida_rasters_do_not_meet_princeton(project_root, boundary) -> None:

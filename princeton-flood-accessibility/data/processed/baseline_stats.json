@@ -136,8 +136,8 @@
     },
     "map_png": {
       "path": "outputs/maps/princeton_baseline_drive_network.png",
-      "bytes": 499561,
-      "sha256": "78932870b22243f3736468318fcc4eb00f5280f23889296c0f0800d984162c08"
+      "bytes": 22249107,
+      "sha256": "17ba1e067aed85d4cfb954e5b08267465a5c11c01b59ff5c0cd1c07961009f46"
     }
   }
 }
