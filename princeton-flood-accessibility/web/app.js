@@ -266,8 +266,18 @@ function groupedMetres(length) {
   return String(Math.round(length)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 }
 
-function wetCaption(row) {
-  return groupedMetres(row.wet_piece_length_m) + " m of road has water at or above 0.30 m at this rise.";
+function closableCenterlines() {
+  const features = (roads && roads.features) || [];
+  return features.filter((feature) => (feature.properties || {}).exposure_status === "scenario_depth").length;
+}
+
+function inundatedKm(metres) {
+  return (Number(metres) / 1000).toFixed(2) + " km";
+}
+
+function closedPercent(closed, closable) {
+  if (!closable) return "";
+  return (100 * closed / closable).toFixed(1) + "%";
 }
 
 function affectedLead(count) {
@@ -402,10 +412,15 @@ function setStage(next) {
   }
   const readout = document.getElementById("stage-readout");
   if (readout) readout.textContent = riseText(row.stage_above_channel_dem_m);
-  const caption = wetCaption(row);
-  const captionNode = document.getElementById("stage-caption");
-  if (captionNode) captionNode.textContent = caption;
-  if (slider) slider.setAttribute("aria-valuetext", riseText(row.stage_above_channel_dem_m) + ". " + caption);
+  const km = inundatedKm(row.wet_piece_length_m);
+  const percent = closedPercent(row.n_assumed_closed, closableCenterlines());
+  const kmNode = document.getElementById("inundated-km");
+  const closedNode = document.getElementById("network-closed");
+  if (kmNode) kmNode.textContent = km;
+  if (closedNode && percent) closedNode.textContent = percent;
+  if (slider) {
+    slider.setAttribute("aria-valuetext", riseText(row.stage_above_channel_dem_m) + ". Road length inundated at or above 0.30 m: " + km + ". Road network closed: " + percent + ".");
+  }
   showScenarioSummary(row);
   if (roadLayer) {
     roadLayer.eachLayer((layer) => {

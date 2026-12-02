@@ -279,7 +279,12 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert html.index("Municipality of Princeton, New Jersey") < html.index("Princeton Flood and Road Vulnerability Explorer")
         assert html.index("</header>") < html.index('id="limits"') < html.index('id="stage-slider"')
         assert "This page does not include soil porosity, buildings, or storm drains, because no published Princeton dataset gives a road depth from those. Depths compare the chosen rise with USGS 3DEP bare-earth elevation only." in html
-        assert "How high the water is set" in html
+        assert "Flood scenario" in html
+        assert "Water-Surface Rise" in html
+        assert "Select a water-surface rise relative to local stream elevations." in html
+        assert "Road length inundated ≥ 0.30 m" in html
+        assert "Road network closed" in html
+        assert "How high the water is set" not in html
         assert 'id="directions"' in html
         assert 'id="route-go"' in html
         assert "Affected roads are left out." in html
@@ -309,9 +314,12 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert 'value="0.25"' in html
         assert 'id="stage-slider"' in html
         assert 'step="0.25"' in html
-        assert "Chosen rise" in html
+        assert "Chosen rise" not in html
         assert 'id="scenario-summary"' in html
-        assert 'id="stage-caption"' in html
+        assert 'id="inundated-km"' in html
+        assert 'id="network-closed"' in html
+        assert ">3.11 km<" in html
+        assert ">1.4%<" in html
         assert 'id="fema-toggle"' in html
         assert 'id="fema-toggle" type="checkbox" checked' not in html
         assert "Regulatory flood zones" in html
@@ -338,8 +346,10 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "setStage(nearestStageId(slider.value))" in script
         assert "Affected / do not use" in script
         assert "still open" in script
-        assert "function wetCaption" in script
-        assert "m of road has water at or above 0.30 m at this rise." in script
+        assert "function inundatedKm" in script
+        assert "function closedPercent" in script
+        assert 'exposure_status === "scenario_depth"' in script
+        assert "m of this road has water at or above 0.30 m at this rise" in script
         assert "function keepSavedRise" not in script
         assert "function showHighWaterMark" not in script
         assert "data/ida-hwm.geojson" not in script

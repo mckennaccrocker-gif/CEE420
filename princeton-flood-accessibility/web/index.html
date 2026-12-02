@@ -20,22 +20,31 @@
   <div class="page">
     <div class="warning-split">
     <div class="warning-lists">
-    <section class="rise-panel answer" aria-label="How high the water is set">
-      <h2>How high the water is set</h2>
+    <section class="rise-panel answer" aria-label="Flood scenario">
+      <h2>Flood scenario</h2>
+      <p class="water-surface-title">Water-Surface Rise</p>
+      <p id="rise-help" class="hint">Select a water-surface rise relative to local stream elevations.</p>
+      <p id="stage-readout" class="rise-value">+0.25 m</p>
       <div class="rise">
-        <label for="stage-slider">Chosen rise</label>
-        <input id="stage-slider" type="range" min="0" max="2" step="0.25" value="0.25" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0.25" aria-valuetext="+0.25 m. 3,111 m of road has water at or above 0.30 m at this rise.">
+        <label class="slider-name" for="stage-slider">Water-surface rise</label>
+        <input id="stage-slider" type="range" min="0" max="2" step="0.25" value="0.25" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0.25" aria-describedby="rise-help" aria-valuetext="+0.25 m. Road length inundated at or above 0.30 m: 3.11 km. Road network closed: 1.4%.">
         <div class="rise-scale" aria-hidden="true">
-          <span>0</span>
+          <span>0.0</span>
           <span>0.5</span>
           <span>1.0</span>
           <span>1.5</span>
           <span>2.0 m</span>
         </div>
       </div>
-      <div class="result">
-        <p id="stage-readout" class="rise-value">+0.25 m</p>
-        <p id="stage-caption" class="rise-caption">3,111 m of road has water at or above 0.30 m at this rise.</p>
+      <div class="rise-figures">
+        <p class="rise-figure">
+          <span class="figure-label">Road length inundated ≥ 0.30 m</span>
+          <span id="inundated-km" class="figure-value">3.11 km</span>
+        </p>
+        <p class="rise-figure">
+          <span class="figure-label">Road network closed</span>
+          <span id="network-closed" class="figure-value">1.4%</span>
+        </p>
       </div>
     </section>
 

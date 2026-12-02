@@ -187,15 +187,25 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
 
 .rise { max-width: 38rem; }
 
-.rise label {
-  display: block;
-  font-size: 1.75rem;
-  font-weight: 700;
+.water-surface-title {
+  margin-top: 0.15rem;
+  font-size: 1.45rem;
+  font-weight: 650;
   line-height: 1.25;
   color: var(--navy);
 }
 
-.rise label::first-letter { text-transform: uppercase; }
+.slider-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 
 #stage-slider {
   width: 100%;
@@ -216,9 +226,8 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
 .rise-scale span:first-child { text-align: left; }
 .rise-scale span:last-child { text-align: right; }
 
-.result { margin-top: 2rem; }
-
 .rise-value {
+  margin-top: 0.85rem;
   font-size: 3.2rem;
   font-weight: 600;
   letter-spacing: -0.03em;
@@ -227,12 +236,35 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
   font-variant-numeric: tabular-nums;
 }
 
-.rise-caption {
-  margin-top: 0.85rem;
-  max-width: 40rem;
-  font-size: 1.2rem;
-  line-height: 1.45;
+.rise-figures {
+  display: grid;
+  gap: 0.85rem;
+  margin-top: 1.15rem;
+  max-width: 38rem;
+}
+
+.rise-figure {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin: 0;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.figure-label {
   color: var(--ink);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+
+.figure-value {
+  flex: none;
+  color: var(--navy);
+  font-size: 1.45rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
 }
 
 .scenario-summary {
