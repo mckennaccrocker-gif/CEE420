@@ -20,22 +20,11 @@
   <div class="page">
     <div class="warning-split">
     <div class="warning-lists">
-    <section class="answer past-events" aria-label="Past events">
-      <label class="list-search" for="past-event">Past events
-        <select id="past-event">
-          <option value="ida">Hurricane Ida</option>
-        </select>
-      </label>
-      <p id="past-rainfall" class="hint">The rainfall increase is not estimated.</p>
-      <p id="climate-context" class="hint">El Niño and La Niña are climate context only. They do not change the rise or which roads close.</p>
-      <p id="hwm-layer-label" class="hint">Surveyed high-water marks outside Princeton, not Ida's flood on Princeton roads.</p>
-    </section>
-
     <section class="rise-panel answer" aria-label="How high the water is set">
       <h2>How high the water is set</h2>
       <div class="rise">
         <label for="stage-slider">Chosen rise</label>
-        <input id="stage-slider" type="range" min="0" max="2" step="0.25" value="0.25" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0.25" aria-valuetext="+0.25 m. 3,111 m at or above 0.30 m">
+        <input id="stage-slider" type="range" min="0" max="2" step="0.25" value="0.25" aria-valuemin="0" aria-valuemax="2" aria-valuenow="0.25" aria-valuetext="+0.25 m. 3,111 m of road has water at or above 0.30 m at this rise.">
         <div class="rise-scale" aria-hidden="true">
           <span>0</span>
           <span>0.5</span>
@@ -46,7 +35,7 @@
       </div>
       <div class="result">
         <p id="stage-readout" class="rise-value">+0.25 m</p>
-        <p id="stage-caption" class="rise-caption">3,111 m at or above 0.30 m</p>
+        <p id="stage-caption" class="rise-caption">3,111 m of road has water at or above 0.30 m at this rise.</p>
       </div>
     </section>
 
@@ -131,13 +120,14 @@
       <h2>This rise</h2>
       <p id="share-line"></p>
       <p id="cost-line">Damage cost is not estimated.</p>
+      <h2 class="climate-heading">CLIMATE CONTEXT</h2>
+      <p id="climate-note">El Niño and La Niña (ENSO) influence seasonal rainfall patterns in New Jersey, while climate change is expected to increase the intensity of extreme precipitation events. Although our model does not directly account for these climate drivers, the potential for more severe flooding and greater variability in rainfall highlights the importance of understanding which roads are most vulnerable under a range of flood scenarios.</p>
     </section>
 
     <section class="sources" aria-label="Sources">
       <h2>Sources</h2>
       <p>Mckenna Crocker and Annie Huettel.</p>
       <p>OpenStreetMap. USGS 3DEP. NJGIN municipal boundary. FEMA NFHL.</p>
-      <p>USGS high-water marks, DOI 10.5066/P9IWCH6T. Surveyed marks outside Princeton, not a road depth.</p>
     </section>
   </div>
   <script src="vendor/leaflet/leaflet.js"></script>

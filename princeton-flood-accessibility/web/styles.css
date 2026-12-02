@@ -189,9 +189,9 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
 
 .rise label {
   display: block;
-  font-size: 1.05rem;
-  font-weight: 650;
-  line-height: 1.4;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: var(--navy);
 }
 
@@ -403,6 +403,15 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
 
 .rise-summary p + p { margin-top: 0.35rem; }
 
+.climate-heading {
+  margin-top: 1.5rem;
+}
+
+#climate-note {
+  margin-top: 0.45rem;
+  max-width: 42rem;
+}
+
 #cost-line { color: var(--muted); }
 
 .name-fold { margin-top: 0.7rem; }
@@ -510,14 +519,6 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
   background: transparent;
   border-top: 4px solid #0b1f33;
   box-shadow: 0 -2px 0 #ffffff;
-}
-
-.swatch.mark-swatch {
-  width: 0.7rem;
-  height: 0.7rem;
-  border-radius: 50%;
-  background: #f4e4c4;
-  border: 2px solid #102033;
 }
 
 .roads-block { max-width: 46rem; }

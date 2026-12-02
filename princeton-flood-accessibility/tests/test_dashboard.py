@@ -264,13 +264,15 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert page.status == 200
         assert "Shows which roads would close, so the town can act before they are already closed." in html
         assert "Each mark is a chosen rise already computed, not Hurricane Ida's flood and not a forecast." in html
-        assert 'id="past-event"' in html
-        assert html.index('id="past-event"') < html.index('id="stage-slider"')
-        assert '<option value="ida">Hurricane Ida</option>' in html
-        assert "The rainfall increase is not estimated." in html
-        assert "El Niño and La Niña are climate context only. They do not change the rise or which roads close." in html
-        assert "Surveyed high-water marks outside Princeton, not Ida's flood on Princeton roads." in html
-        assert "DOI 10.5066/P9IWCH6T" in html
+        assert 'id="past-event"' not in html
+        assert '<option value="ida">Hurricane Ida</option>' not in html
+        assert "The rainfall increase is not estimated." not in html
+        assert "El Niño and La Niña are climate context only. They do not change the rise or which roads close." not in html
+        assert "Surveyed high-water marks outside Princeton, not Ida's flood on Princeton roads." not in html
+        assert "CLIMATE CONTEXT" in html
+        assert "Although our model does not directly account for these climate drivers" in html
+        assert html.index('id="cost-line"') < html.index('id="climate-note"')
+        assert html.index('id="climate-note"') < html.index("Sources")
         assert "What this is" not in html
         assert "Affected means assumed closed" not in html
         assert "Early warning" in html
@@ -332,14 +334,14 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "nearestStageId" in script
         assert "function showScenarioSummary" in script
         assert 'setStage("0.25")' in script
-        assert "function keepSavedRise" in script
-        assert "function showHighWaterMark" in script
-        assert "Not a road depth." in script
-        assert "height_above_ground_ft" in script
         assert "setStage(nearestStageId(slider.value))" in script
         assert "Affected / do not use" in script
         assert "still open" in script
         assert "function wetCaption" in script
+        assert "m of road has water at or above 0.30 m at this rise." in script
+        assert "function keepSavedRise" not in script
+        assert "function showHighWaterMark" not in script
+        assert "data/ida-hwm.geojson" not in script
         assert "function focusNamedRoad" in script
         assert "function focusFacilityRoute" in script
         assert "function shortestOpenPath" in script
