@@ -48,31 +48,6 @@
       </div>
     </section>
 
-    <section class="answer road-status" aria-label="Road network status">
-      <h2>Road Network Status</h2>
-      <p class="hint">Explore road availability under the selected flood scenario.</p>
-      <p class="road-status-kicker">Modeled road closures</p>
-      <p id="closed-count" class="road-count closed">15 Closed road segments</p>
-      <p class="road-status-note">Excluded from route calculations.</p>
-      <label class="list-search" for="avoid-query">
-        <input id="avoid-query" type="search" placeholder="Search closed roads" aria-label="Search closed roads" autocomplete="off">
-      </label>
-      <details id="avoid-fold" class="name-fold">
-        <summary>View closed roads</summary>
-        <ul id="avoid-list" class="name-list"></ul>
-      </details>
-      <p class="road-status-kicker">Modeled open roads</p>
-      <p id="open-count" class="road-count open">946 Open road segments</p>
-      <p class="road-status-note">Available for route calculations.</p>
-      <label class="list-search" for="open-query">
-        <input id="open-query" type="search" placeholder="Search open roads" aria-label="Search open roads" autocomplete="off">
-      </label>
-      <details id="open-fold" class="name-fold">
-        <summary>View open roads</summary>
-        <ul id="open-list" class="name-list"></ul>
-      </details>
-    </section>
-
     <section class="answer directions" aria-label="Flood-aware route planning">
       <h2>Flood-Aware Route Planning</h2>
       <p class="hint">Enter a road name or select a location directly on the map to identify a route that avoids modeled road closures.</p>
@@ -96,6 +71,31 @@
         <p id="route-turns"></p>
       </div>
       <p class="route-limit">For scenario-based planning only. Actual road conditions may differ.</p>
+    </section>
+
+    <section class="answer road-status" aria-label="Road network status">
+      <h2>Road Network Status</h2>
+      <p class="hint">Explore road availability under the selected flood scenario.</p>
+      <p class="road-status-kicker">Modeled road closures</p>
+      <p id="closed-count" class="road-count closed">15 Closed road segments</p>
+      <p class="road-status-note">Excluded from route calculations.</p>
+      <label class="list-search" for="avoid-query">
+        <input id="avoid-query" type="search" placeholder="Search closed roads" aria-label="Search closed roads" autocomplete="off">
+      </label>
+      <details id="avoid-fold" class="name-fold">
+        <summary>View closed roads</summary>
+        <ul id="avoid-list" class="name-list"></ul>
+      </details>
+      <p class="road-status-kicker">Modeled open roads</p>
+      <p id="open-count" class="road-count open">946 Open road segments</p>
+      <p class="road-status-note">Available for route calculations.</p>
+      <label class="list-search" for="open-query">
+        <input id="open-query" type="search" placeholder="Search open roads" aria-label="Search open roads" autocomplete="off">
+      </label>
+      <details id="open-fold" class="name-fold">
+        <summary>View open roads</summary>
+        <ul id="open-list" class="name-list"></ul>
+      </details>
     </section>
 
     <section class="critical" aria-label="Critical infrastructure accessibility">
