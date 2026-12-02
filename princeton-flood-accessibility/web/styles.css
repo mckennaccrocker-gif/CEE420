@@ -525,7 +525,7 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
   overflow: auto;
 }
 
-.warning-lists > .critical { margin-top: 0; max-width: none; }
+.warning-lists > .critical { margin-top: 2.6rem; max-width: none; }
 
 .critical-table button.facility-name {
   display: inline;
