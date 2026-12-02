@@ -336,7 +336,9 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert 'id="stage-slider"' in html
         assert 'step="0.25"' in html
         assert "Chosen rise" not in html
-        assert 'id="scenario-summary"' in html
+        assert "Which roads are affected" not in html
+        assert "centerlines are affected. Do not use them." not in html
+        assert "text-transform: none" in css
         assert 'id="inundated-km"' in html
         assert 'id="network-closed"' in html
         assert ">3.11 km<" in html

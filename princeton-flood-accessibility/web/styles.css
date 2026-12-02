@@ -107,6 +107,15 @@ h1 {
 .answer-lead.alert { color: var(--red); }
 .answer-lead.open { color: var(--green); }
 
+.warning-lists > .answer.road-status > h2 {
+  font-size: 1.45rem;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-transform: none;
+  margin-bottom: 0.45rem;
+}
+
 .road-status-kicker {
   margin-top: 1.15rem;
   color: var(--navy);

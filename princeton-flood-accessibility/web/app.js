@@ -280,12 +280,6 @@ function closedPercent(closed, closable) {
   return (100 * closed / closable).toFixed(1) + "%";
 }
 
-function affectedLead(count) {
-  if (count === 0) return "No centerline is affected. None is assumed closed.";
-  if (count === 1) return "1 centerline is affected. Do not use it.";
-  return count + " centerlines are affected. Do not use them.";
-}
-
 function segmentLine(count, state) {
   const n = Number(count);
   const noun = n === 1 ? "road segment" : "road segments";
@@ -343,10 +337,8 @@ function fillNameList(list, names, status, query) {
 }
 
 function showScenarioSummary(row) {
-  const affected = document.getElementById("affected-lead");
   const closed = document.getElementById("closed-count");
   const open = document.getElementById("open-count");
-  if (affected) affected.textContent = affectedLead(row.n_assumed_closed);
   if (closed) closed.textContent = segmentLine(row.n_assumed_closed, "Closed");
   if (open) open.textContent = segmentLine(row.n_still_open, "Open");
   avoidNames = namesFor(row.id, "assumed_closed");
