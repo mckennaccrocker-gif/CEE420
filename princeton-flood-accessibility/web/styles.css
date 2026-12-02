@@ -107,7 +107,7 @@ h1 {
 .answer-lead.alert { color: var(--red); }
 .answer-lead.open { color: var(--green); }
 
-.page > section.critical > h2,
+.critical > h2,
 .warning-lists > .answer.road-status > h2 {
   font-size: 1.45rem;
   font-weight: 650;
@@ -525,7 +525,20 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
   overflow: auto;
 }
 
-.critical { margin-top: 2.4rem; max-width: 46rem; }
+.warning-lists > .critical { margin-top: 0; max-width: none; }
+
+.critical-table button.facility-name {
+  display: inline;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  cursor: pointer;
+}
+
+.critical-table button.facility-name[aria-pressed="true"] { background: none; text-decoration: underline; }
 
 .critical-table {
   width: 100%;

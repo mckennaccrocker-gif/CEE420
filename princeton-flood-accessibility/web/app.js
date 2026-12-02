@@ -51,7 +51,6 @@ let femaLayer = null;
 let map = null;
 let highlighted = [];
 let routeMarks = [];
-let lastRouteKey = null;
 let avoidNames = [];
 let openNames = [];
 let routing = null;
@@ -354,7 +353,6 @@ function showScenarioSummary(row) {
     avoidFold.open = avoidNames.length > 0 && avoidNames.length <= LONG_LIST;
     avoidFold.dataset.ready = "1";
   }
-  showFacilityRoutes(row);
 }
 
 const FACILITY_LABEL = {
@@ -388,7 +386,7 @@ function showCriticalConnections(stageId) {
   pairs.forEach((pair, index) => {
     const row = document.createElement("tr");
     const connection = document.createElement("td");
-    connection.textContent = facilityLabel(pair.origin) + " → " + facilityLabel(pair.destination);
+    connection.append(facilityButton(pair.origin), document.createTextNode(" → "), facilityButton(pair.destination));
     const result = document.createElement("td");
     const isDisrupted = statuses[index] === "disconnected";
     result.textContent = isDisrupted ? "Disrupted" : "Connected";
@@ -398,39 +396,34 @@ function showCriticalConnections(stageId) {
   });
 }
 
-function showFacilityRoutes(row) {
-  const note = document.getElementById("facility-note");
-  const list = document.getElementById("facility-routes");
-  if (!list) return;
-  const meta = (summary && summary.facility_routes) || {};
-  if (note) note.textContent = meta.note || "";
-  list.replaceChildren();
-  const routes = row.facility_routes || [];
-  if (!routes.length) {
-    const item = document.createElement("li");
-    item.textContent = "Not computed for this mark.";
-    list.append(item);
-    return;
-  }
-  routes.forEach((route) => {
-    const item = document.createElement("li");
-    item.className = route.plain === "blocked" ? "captured" : "missed";
-    const button = document.createElement("button");
-    button.type = "button";
-    button.className = "road-link";
-    button.dataset.route = route.origin + "→" + route.destination;
-    if (button.dataset.route === lastRouteKey) button.setAttribute("aria-pressed", "true");
-    const name = document.createElement("span");
-    name.className = "road-name";
-    name.textContent = route.origin + " to " + route.destination;
-    const result = document.createElement("span");
-    result.className = "road-result";
-    result.textContent = route.scenario_status === "same_node" ? "still open, same corner" : route.plain;
-    button.append(name, result);
-    button.addEventListener("click", () => focusFacilityRoute(route, button));
-    item.append(button);
-    list.append(item);
-  });
+function facilityButton(name) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "road-link facility-name";
+  button.textContent = facilityLabel(name);
+  button.addEventListener("click", () => focusFacilityPlace(name, button));
+  return button;
+}
+
+function focusFacilityPlace(name, button) {
+  if (!map || !facilityConnections) return;
+  const place = (facilityConnections.places || {})[name];
+  if (!place || typeof place.lat !== "number" || typeof place.lon !== "number") return;
+  clearRoadHighlight();
+  clearRouteMarks();
+  if (button) button.setAttribute("aria-pressed", "true");
+  const latlng = [place.lat, place.lon];
+  const marker = L.circleMarker(latlng, {
+    radius: 8,
+    color: "#0b1f33",
+    weight: 3,
+    fillColor: "#ffffff",
+    fillOpacity: 1,
+  }).addTo(map);
+  marker.bindTooltip(facilityLabel(name), { permanent: false });
+  routeMarks.push(marker);
+  showBlurb(facilityLabel(name), "Saved place.", []);
+  map.setView(latlng, 16, { animate: false });
 }
 
 function riseText(metres) {
@@ -474,10 +467,6 @@ function setStage(next) {
     paintHighlight(highlighted);
     blurbForRoads(highlighted);
   }
-  if (lastRouteKey) {
-    const route = (row.facility_routes || []).find((item) => item.origin + "→" + item.destination === lastRouteKey);
-    if (route) showRouteBlurb(route);
-  }
   if (routeActive) drawRoute(false);
 }
 
@@ -495,7 +484,6 @@ function clearRoadHighlight() {
 function clearRouteMarks() {
   routeMarks.forEach((marker) => map.removeLayer(marker));
   routeMarks = [];
-  lastRouteKey = null;
 }
 
 function paintHighlight(layers) {
@@ -524,34 +512,6 @@ function focusNamedRoad(name, status, button) {
   if (button) button.setAttribute("aria-pressed", "true");
   blurbForRoads(hits);
   map.fitBounds(L.featureGroup(hits).getBounds(), { padding: [36, 36], maxZoom: 16 });
-}
-
-function focusFacilityRoute(route, button) {
-  if (!map) return;
-  clearRoadHighlight();
-  clearRouteMarks();
-  lastRouteKey = route.origin + "→" + route.destination;
-  if (button) button.setAttribute("aria-pressed", "true");
-  const points = [];
-  if (typeof route.origin_lat === "number" && typeof route.origin_lon === "number") {
-    points.push([route.origin_lat, route.origin_lon]);
-  }
-  if (typeof route.destination_lat === "number" && typeof route.destination_lon === "number") {
-    points.push([route.destination_lat, route.destination_lon]);
-  }
-  points.forEach((latlng, index) => {
-    const marker = L.circleMarker(latlng, {
-      radius: 8,
-      color: "#0b1f33",
-      weight: 3,
-      fillColor: "#ffffff",
-      fillOpacity: 1,
-    }).addTo(map);
-    marker.bindTooltip(index === 0 ? route.origin : route.destination, { permanent: false });
-    routeMarks.push(marker);
-  });
-  showRouteBlurb(route);
-  if (points.length) map.fitBounds(L.latLngBounds(points), { padding: [48, 48], maxZoom: 15 });
 }
 
 function selectLayer(layer) {
@@ -603,16 +563,6 @@ function blurbForRoads(layers) {
   const deepest = depths.length ? Math.max(...depths) : null;
   if (deepest) flood.push("Saved maximum depth " + deepest.toFixed(3) + " m");
   showBlurb(name, flood.join(". ") + ".", [carLine(statusList)]);
-}
-
-function showRouteBlurb(route) {
-  const status = route.scenario_status === "same_node" ? "Still open, same corner" : (route.plain === "blocked" ? "Blocked" : "Still open");
-  const lines = [];
-  if (typeof route.scenario_path_length_m === "number") {
-    lines.push("Saved path length " + groupedMetres(route.scenario_path_length_m) + " m");
-  }
-  lines.push("Saved endpoints.");
-  showBlurb(route.origin + " to " + route.destination, status, lines);
 }
 
 function showBlurb(title, status, lines) {

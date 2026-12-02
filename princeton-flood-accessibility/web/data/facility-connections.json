@@ -150,5 +150,32 @@
       "connected",
       "same_node"
     ]
+  },
+  "places": {
+    "Princeton Fire Department": {
+      "lon": -74.66382315675105,
+      "lat": 40.3601579,
+      "osm_id": 554927128
+    },
+    "Princeton High School": {
+      "lon": -74.6553754229873,
+      "lat": 40.357859,
+      "osm_id": 7201592
+    },
+    "Princeton House Behavioral Health": {
+      "lon": -74.6536673729132,
+      "lat": 40.38834555,
+      "osm_id": 484721480
+    },
+    "Princeton Municipal Building - Witherspoon Hall": {
+      "lon": -74.665045950754,
+      "lat": 40.3604872,
+      "osm_id": 637402449
+    },
+    "Princeton Police": {
+      "lon": -74.6649259,
+      "lat": 40.3606812,
+      "osm_id": 1424838108
+    }
   }
 }

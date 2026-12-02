@@ -263,6 +263,18 @@ def test_facility_connections_match_saved_csv(project_root: Path) -> None:
     hospital = "Princeton House Behavioral Health"
     blocked = [payload["pairs"][index]["origin"] for index, status in enumerate(payload["stages"]["2.00"]) if status == "disconnected"]
     assert blocked == [hospital, hospital, hospital, hospital]
+    saved = json.loads((project_root / "data" / "raw" / "osm_destinations_princeton.geojson").read_text(encoding="utf-8"))
+    by_id = {int(feature["properties"]["osm_id"]): feature["properties"] for feature in saved["features"]}
+    used = {}
+    for row in rows:
+        used[int(row["origin_osm_id"])] = row["origin"]
+        used[int(row["destination_osm_id"])] = row["destination"]
+    assert set(payload["places"]) == set(used.values())
+    for osm_id, name in used.items():
+        place = payload["places"][name]
+        assert place["osm_id"] == osm_id
+        assert place["lat"] == pytest.approx(by_id[osm_id]["lat"])
+        assert place["lon"] == pytest.approx(by_id[osm_id]["lon"])
 
 
 def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) -> None:
@@ -358,7 +370,9 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "Behavioral Health → High School" in html
         assert "Police Department → Municipal Building" in html
         assert "Connectivity is based on modeled road availability, not verified real-time conditions." in html
-        assert html.index("Critical Infrastructure Accessibility") > html.index("Road Network Status")
+        assert html.index("Critical Infrastructure Accessibility") < html.index("Water-Surface Rise")
+        assert html.index("Critical Infrastructure Accessibility") < html.index("CLIMATE CONTEXT")
+        assert "Hospital, fire, and police" not in html
         static = json.loads((project_root / "web" / "data" / "summary.json").read_text(encoding="utf-8"))
         static_row = next(item for item in static["stages"] if item["id"] == "0.25")
         assert static["hurricane_ida_depth"] is False
@@ -371,7 +385,7 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert 'href="styles.css"' in html
         assert 'class="warning-split"' in html
         assert html.index("Road Network Status") < html.index('id="map-wrap"')
-        assert html.index("Hospital, fire, and police") < html.index('id="map-wrap"')
+        assert html.index("Critical Infrastructure Accessibility") < html.index('id="map-wrap"')
         css = (project_root / "web" / "styles.css").read_text(encoding="utf-8")
         assert "position: sticky" in css
         assert "grid-template-columns: 1fr" in css
@@ -426,7 +440,8 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "function showHighWaterMark" not in script
         assert "data/ida-hwm.geojson" not in script
         assert "function focusNamedRoad" in script
-        assert "function focusFacilityRoute" in script
+        assert "function focusFacilityPlace" in script
+        assert "function focusFacilityRoute" not in script
         assert "function shortestOpenPath" in script
         assert "function placeClickedRoad" in script
         assert "function turnSentence" in script
