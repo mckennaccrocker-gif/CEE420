@@ -107,6 +107,7 @@ h1 {
 .answer-lead.alert { color: var(--red); }
 .answer-lead.open { color: var(--green); }
 
+.page > section.critical > h2,
 .warning-lists > .answer.road-status > h2 {
   font-size: 1.45rem;
   font-weight: 650;
@@ -523,6 +524,38 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
   max-height: 18rem;
   overflow: auto;
 }
+
+.critical { margin-top: 2.4rem; max-width: 46rem; }
+
+.critical-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.critical-table th {
+  text-align: left;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.45rem 0.4rem 0.45rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.critical-table td {
+  padding: 0.7rem 0.4rem 0.7rem 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
+}
+
+.critical-table th:last-child,
+.critical-table td:last-child { text-align: right; }
+
+.status-connected { color: var(--green); font-weight: 650; }
+.status-disrupted { color: var(--red); font-weight: 650; }
 
 .sources {
   margin-top: 2.4rem;

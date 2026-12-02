@@ -63,6 +63,7 @@ let picked = { start: null, end: null };
 let lastPlaceAt = 0;
 let routePickOn = false;
 let focusedRouteBox = null;
+let facilityConnections = null;
 
 const CHOSEN_RISE_BANNER = "Each mark is a chosen rise already computed, not Hurricane Ida's flood and not a forecast.";
 
@@ -104,11 +105,13 @@ Promise.all([
   fetch("data/fema.json").then((response) => response.json()),
   fetch("data/fema-zones.geojson").then((response) => response.json()),
   fetch("data/routing.json").then((response) => response.json()),
-]).then(([summaryPayload, roadPayload, boundaryPayload, femaPayload, zonePayload, routingPayload]) => {
+  fetch("data/facility-connections.json").then((response) => response.json()),
+]).then(([summaryPayload, roadPayload, boundaryPayload, femaPayload, zonePayload, routingPayload, facilityPayload]) => {
   summary = summaryPayload;
   roads = roadPayload;
   fema = femaPayload;
   femaZones = zonePayload;
+  facilityConnections = facilityPayload;
   prepareRouting(routingPayload);
   document.getElementById("banner").textContent = CHOSEN_RISE_BANNER;
   drawLegend();
@@ -354,6 +357,47 @@ function showScenarioSummary(row) {
   showFacilityRoutes(row);
 }
 
+const FACILITY_LABEL = {
+  "Princeton House Behavioral Health": "Behavioral Health",
+  "Princeton High School": "High School",
+  "Princeton Fire Department": "Fire Department",
+  "Princeton Police": "Police Department",
+  "Princeton Municipal Building - Witherspoon Hall": "Municipal Building",
+};
+
+function facilityLabel(name) {
+  return FACILITY_LABEL[name] || name;
+}
+
+function showCriticalConnections(stageId) {
+  if (!facilityConnections) return;
+  const pairs = facilityConnections.pairs || [];
+  const statuses = (facilityConnections.stages || {})[stageId] || [];
+  let disrupted = 0;
+  statuses.forEach((status) => {
+    if (status === "disconnected") disrupted += 1;
+  });
+  const maintained = pairs.length - disrupted;
+  const kept = document.getElementById("connections-maintained");
+  const lost = document.getElementById("connections-disrupted");
+  if (kept) kept.textContent = maintained + " / " + pairs.length + " Connections maintained";
+  if (lost) lost.textContent = disrupted + " Connections disrupted";
+  const body = document.getElementById("critical-rows");
+  if (!body) return;
+  body.replaceChildren();
+  pairs.forEach((pair, index) => {
+    const row = document.createElement("tr");
+    const connection = document.createElement("td");
+    connection.textContent = facilityLabel(pair.origin) + " → " + facilityLabel(pair.destination);
+    const result = document.createElement("td");
+    const isDisrupted = statuses[index] === "disconnected";
+    result.textContent = isDisrupted ? "Disrupted" : "Connected";
+    result.className = isDisrupted ? "status-disrupted" : "status-connected";
+    row.append(connection, result);
+    body.append(row);
+  });
+}
+
 function showFacilityRoutes(row) {
   const note = document.getElementById("facility-note");
   const list = document.getElementById("facility-routes");
@@ -416,6 +460,7 @@ function setStage(next) {
     slider.setAttribute("aria-valuetext", riseText(row.stage_above_channel_dem_m) + ". Road length inundated at or above 0.30 m: " + km + ". Road network closed: " + percent + ".");
   }
   showScenarioSummary(row);
+  showCriticalConnections(row.id);
   if (roadLayer) {
     roadLayer.eachLayer((layer) => {
       const status = layer.feature.properties["status_" + stageKey(stage)];

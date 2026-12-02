@@ -231,6 +231,40 @@ def test_saved_ida_comparison_is_not_a_validation(project_root: Path) -> None:
     assert "Stony Brook crossings" in titles
 
 
+def test_facility_connections_match_saved_csv(project_root: Path) -> None:
+    rows = list(csv.DictReader((project_root / "outputs/tables/accessibility_od_pairs.csv").open(encoding="utf-8")))
+    payload = json.loads((project_root / "web/data/facility-connections.json").read_text(encoding="utf-8"))
+    unique = []
+    for row in rows:
+        pair = (row["origin"], row["destination"])
+        if pair not in unique:
+            unique.append(pair)
+    assert [(item["origin"], item["destination"]) for item in payload["pairs"]] == unique
+    assert len(unique) == 10
+    for row in rows:
+        stage = f"{float(row['stage_above_channel_dem_m']):.2f}"
+        index = unique.index((row["origin"], row["destination"]))
+        assert payload["stages"][stage][index] == row["scenario_status"]
+    disrupted = {
+        stage: sum(status == "disconnected" for status in statuses)
+        for stage, statuses in payload["stages"].items()
+    }
+    assert disrupted == {
+        "0.00": 0,
+        "0.25": 0,
+        "0.50": 0,
+        "0.75": 0,
+        "1.00": 0,
+        "1.25": 0,
+        "1.50": 0,
+        "1.75": 0,
+        "2.00": 4,
+    }
+    hospital = "Princeton House Behavioral Health"
+    blocked = [payload["pairs"][index]["origin"] for index, status in enumerate(payload["stages"]["2.00"]) if status == "disconnected"]
+    assert blocked == [hospital, hospital, hospital, hospital]
+
+
 def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) -> None:
     from test_placeholders import _load
 
@@ -316,6 +350,15 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "View open roads" in html
         assert "Where not to go" not in html
         assert "Which roads stay open" not in html
+        assert "Critical Infrastructure Accessibility" in html
+        assert "Evaluate connectivity between critical facilities under the selected flood scenario. Routes are precomputed for water-surface rises from 0 to 2.0 m in 0.25 m increments." in html
+        assert "10 / 10 Connections maintained" in html
+        assert "0 Connections disrupted" in html
+        assert "Facility connection" in html
+        assert "Behavioral Health → High School" in html
+        assert "Police Department → Municipal Building" in html
+        assert "Connectivity is based on modeled road availability, not verified real-time conditions." in html
+        assert html.index("Critical Infrastructure Accessibility") > html.index("Road Network Status")
         static = json.loads((project_root / "web" / "data" / "summary.json").read_text(encoding="utf-8"))
         static_row = next(item for item in static["stages"] if item["id"] == "0.25")
         assert static["hurricane_ida_depth"] is False
@@ -369,6 +412,9 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "setStage(nearestStageId(slider.value))" in script
         assert "Affected / do not use" in script
         assert "still open" in script
+        assert "function showCriticalConnections" in script
+        assert 'status === "disconnected"' in script
+        assert "data/facility-connections.json" in script
         assert "function segmentLine" in script
         assert 'segmentLine(row.n_assumed_closed, "Closed")' in script
         assert 'segmentLine(row.n_still_open, "Open")' in script

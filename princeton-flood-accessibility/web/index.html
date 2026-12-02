@@ -138,6 +138,34 @@
       <p id="climate-note">El Niño and La Niña (ENSO) influence seasonal rainfall patterns in New Jersey, while climate change is expected to increase the intensity of extreme precipitation events. Although our model does not directly account for these climate drivers, the potential for more severe flooding and greater variability in rainfall highlights the importance of understanding which roads are most vulnerable under a range of flood scenarios.</p>
     </section>
 
+    <section class="critical" aria-label="Critical infrastructure accessibility">
+      <h2>Critical Infrastructure Accessibility</h2>
+      <p class="hint">Evaluate connectivity between critical facilities under the selected flood scenario. Routes are precomputed for water-surface rises from 0 to 2.0 m in 0.25 m increments.</p>
+      <p id="connections-maintained" class="road-count open">10 / 10 Connections maintained</p>
+      <p id="connections-disrupted" class="road-count closed">0 Connections disrupted</p>
+      <table class="critical-table">
+        <thead>
+          <tr>
+            <th>Facility connection</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="critical-rows">
+          <tr><td>Behavioral Health → High School</td><td class="status-connected">Connected</td></tr>
+          <tr><td>Behavioral Health → Fire Department</td><td class="status-connected">Connected</td></tr>
+          <tr><td>Behavioral Health → Police Department</td><td class="status-connected">Connected</td></tr>
+          <tr><td>Behavioral Health → Municipal Building</td><td class="status-connected">Connected</td></tr>
+          <tr><td>High School → Fire Department</td><td class="status-connected">Connected</td></tr>
+          <tr><td>High School → Police Department</td><td class="status-connected">Connected</td></tr>
+          <tr><td>High School → Municipal Building</td><td class="status-connected">Connected</td></tr>
+          <tr><td>Fire Department → Police Department</td><td class="status-connected">Connected</td></tr>
+          <tr><td>Fire Department → Municipal Building</td><td class="status-connected">Connected</td></tr>
+          <tr><td>Police Department → Municipal Building</td><td class="status-connected">Connected</td></tr>
+        </tbody>
+      </table>
+      <p class="route-limit">Connectivity is based on modeled road availability, not verified real-time conditions.</p>
+    </section>
+
     <section class="sources" aria-label="Sources">
       <h2>Sources</h2>
       <p>Mckenna Crocker and Annie Huettel.</p>
