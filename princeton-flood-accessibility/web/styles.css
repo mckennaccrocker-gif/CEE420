@@ -393,10 +393,41 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
 
 #route-suggest { margin-top: 0.4rem; }
 
-#route-note:not(:empty),
-#route-turns:not(:empty) {
+#route-note:not(:empty) {
   color: var(--navy);
   font-weight: 650;
+}
+
+.route-distance-label,
+.route-directions-label {
+  margin-top: 0.9rem;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.route-distance {
+  margin-top: 0.2rem;
+  color: var(--navy);
+  font-size: 1.6rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.route-avoid,
+.route-limit {
+  margin-top: 0.45rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.45;
+}
+
+#route-turns {
+  margin-top: 0.35rem;
+  color: var(--ink);
+  line-height: 1.45;
 }
 
 .list-search {

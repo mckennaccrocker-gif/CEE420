@@ -287,8 +287,17 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "How high the water is set" not in html
         assert 'id="directions"' in html
         assert 'id="route-go"' in html
-        assert "Affected roads are left out." in html
-        assert "Click in Start or Destination, then click an open road." in html
+        assert "Flood-Aware Route Planning" in html
+        assert "Enter a road name or select a location directly on the map to identify a route that avoids modeled road closures." in html
+        assert "Starting Location" in html
+        assert "Calculate route" in html
+        assert "Use my location" in html
+        assert "Avoids modeled road closures under the selected flood scenario." in html
+        assert "For scenario-based planning only. Actual road conditions may differ." in html
+        assert "5.27 km" not in html
+        assert "Andrews Lane" not in html
+        assert "Affected roads are left out." not in html
+        assert "Click in Start or Destination, then click an open road." not in html
         assert 'id="route-pick"' in html
         assert 'aria-pressed="false"' in html
         assert "Choose a route on the map" in html
@@ -358,7 +367,10 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "function shortestOpenPath" in script
         assert "function placeClickedRoad" in script
         assert "function turnSentence" in script
-        assert "then turn onto " in script
+        assert 'join(" → ")' in script
+        assert "function showRouteResult" in script
+        assert "nearestOpenRoad(position.coords.longitude" in script
+        assert "then turn onto " not in script
         assert 'id="route-turns"' in html
         assert "function setRoutePick" in script
         assert "map.dragging.disable()" in script

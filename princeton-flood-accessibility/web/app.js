@@ -669,12 +669,28 @@ function useMyLocation() {
     note.textContent = "This browser cannot share a location.";
     return;
   }
+  if (!routing) {
+    note.textContent = "The road network is still loading.";
+    return;
+  }
+  const stageIndex = routing.stages.indexOf(stage);
+  if (stageIndex < 0) {
+    note.textContent = "This rise is not in the saved network.";
+    return;
+  }
   note.textContent = "Asking the browser for this location.";
   navigator.geolocation.getCurrentPosition((position) => {
-    picked.start = null;
-    located = { lon: position.coords.longitude, lat: position.coords.latitude };
-    document.getElementById("route-start").value = "Your location";
-    note.textContent = "Using this browser's location as the start.";
+    const hit = nearestOpenRoad(position.coords.longitude, position.coords.latitude, stageIndex, "start");
+    if (!hit || hit.error || hit.node === undefined) {
+      located = null;
+      picked.start = null;
+      note.textContent = (hit && hit.error) || "That place is not on an open Princeton road.";
+      return;
+    }
+    located = null;
+    picked.start = hit;
+    document.getElementById("route-start").value = hit.label;
+    note.textContent = "Starting location is " + hit.label + ".";
   }, () => {
     note.textContent = "The browser did not share a location.";
   }, { enableHighAccuracy: true, timeout: 8000 });
@@ -881,7 +897,7 @@ function placeClickedRoad(lon, lat, roadName, role) {
       picked.start = hit;
       located = null;
       startBox.value = hit.label;
-      note.textContent = "Start is " + hit.label + ".";
+      note.textContent = "Starting location is " + hit.label + ".";
     } else {
       picked.end = hit;
       endBox.value = hit.label;
@@ -899,7 +915,7 @@ function placeClickedRoad(lon, lat, roadName, role) {
     startBox.value = hit.label;
     clearRouteLine();
     routeActive = false;
-    note.textContent = "Start is " + hit.label + ". Click the map again for a destination.";
+    note.textContent = "Starting location is " + hit.label + ". Click the map again for a destination.";
     return;
   }
   picked.end = hit;
@@ -985,23 +1001,26 @@ function roadsOnPath(edges) {
 }
 
 function turnSentence(names) {
-  if (!names.length) return "";
-  if (names.length === 1) return "Take " + names[0] + ".";
-  return "Take " + names[0] + names.slice(1).map((name) => ", then turn onto " + name).join("") + ".";
+  return (names || []).join(" → ");
 }
 
-function showTurns(edges) {
-  const list = document.getElementById("route-turns");
+function showRouteResult(metres, edges) {
+  const block = document.getElementById("route-result");
+  const distance = document.getElementById("route-distance");
+  const turns = document.getElementById("route-turns");
   const sentence = turnSentence(roadsOnPath(edges));
-  list.hidden = !sentence;
-  list.textContent = sentence;
+  if (distance) distance.textContent = (Number(metres) / 1000).toFixed(2) + " km";
+  if (turns) turns.textContent = sentence;
+  if (block) block.hidden = !sentence;
 }
 
 function clearTurns() {
-  const list = document.getElementById("route-turns");
-  if (!list) return;
-  list.hidden = true;
-  list.textContent = "";
+  const block = document.getElementById("route-result");
+  const turns = document.getElementById("route-turns");
+  const distance = document.getElementById("route-distance");
+  if (turns) turns.textContent = "";
+  if (distance) distance.textContent = "";
+  if (block) block.hidden = true;
 }
 
 function clearRouteLine() {
@@ -1049,7 +1068,7 @@ async function drawRoute(fit) {
       return;
     }
     if (!startText || !endText) {
-      note.textContent = "Enter a start and a destination.";
+      note.textContent = "Enter a starting location and a destination.";
       return;
     }
     note.textContent = "Finding an open path.";
@@ -1072,8 +1091,8 @@ async function drawRoute(fit) {
       return;
     }
     paintRoute(path.line);
-    showTurns(path.edges);
-    note.textContent = groupedMetres(path.metres) + " m on open roads. Affected roads were left out.";
+    showRouteResult(path.metres, path.edges);
+    note.textContent = "";
     if (fit && routeLayer) {
       settleMap();
       map.fitBounds(routeLayer.getBounds(), { padding: [36, 36], animate: false });
