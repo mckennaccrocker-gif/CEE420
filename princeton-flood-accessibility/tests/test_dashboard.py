@@ -262,7 +262,7 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         page = connection.getresponse()
         html = page.read().decode("utf-8")
         assert page.status == 200
-        assert "Shows which roads would close, so the town can act before they are already closed." in html
+        assert "An interactive spatial modeling tool for assessing road network vulnerability under varying flood conditions and informing emergency response and infrastructure planning." in html
         assert "Each mark is a chosen rise already computed, not Hurricane Ida's flood and not a forecast." in html
         assert 'id="past-event"' not in html
         assert '<option value="ida">Hurricane Ida</option>' not in html
@@ -275,7 +275,8 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert html.index('id="climate-note"') < html.index("Sources")
         assert "What this is" not in html
         assert "Affected means assumed closed" not in html
-        assert "Early warning" in html
+        assert "Princeton Flood and Road Vulnerability Explorer" in html
+        assert html.index("Municipality of Princeton, New Jersey") < html.index("Princeton Flood and Road Vulnerability Explorer")
         assert html.index("</header>") < html.index('id="limits"') < html.index('id="stage-slider"')
         assert "This page does not include soil porosity, buildings, or storm drains, because no published Princeton dataset gives a road depth from those. Depths compare the chosen rise with USGS 3DEP bare-earth elevation only." in html
         assert "How high the water is set" in html
