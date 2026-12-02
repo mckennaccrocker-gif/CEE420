@@ -370,7 +370,7 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "Behavioral Health → High School" in html
         assert "Police Department → Municipal Building" in html
         assert "Connectivity is based on modeled road availability, not verified real-time conditions." in html
-        assert html.index("Water-Surface Rise") < html.index("Road Network Status") < html.index("Critical Infrastructure Accessibility")
+        assert html.index("Water-Surface Rise") < html.index("Road Network Status") < html.index("Flood-Aware Route Planning") < html.index("Critical Infrastructure Accessibility")
         assert html.index("Critical Infrastructure Accessibility") < html.index("CLIMATE CONTEXT")
         assert "Hospital, fire, and police" not in html
         static = json.loads((project_root / "web" / "data" / "summary.json").read_text(encoding="utf-8"))

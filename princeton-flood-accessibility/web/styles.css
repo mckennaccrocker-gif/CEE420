@@ -108,7 +108,8 @@ h1 {
 .answer-lead.open { color: var(--green); }
 
 .critical > h2,
-.warning-lists > .answer.road-status > h2 {
+.warning-lists > .answer.road-status > h2,
+.warning-lists > .answer.directions > h2 {
   font-size: 1.45rem;
   font-weight: 650;
   letter-spacing: -0.01em;
