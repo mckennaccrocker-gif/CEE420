@@ -347,7 +347,6 @@ function showScenarioSummary(row) {
   openNames = namesFor(row.id, "accessible_routable");
   applyNameFilter("avoid");
   applyNameFilter("open");
-  showShare(row);
   const avoidFold = document.getElementById("avoid-fold");
   if (avoidFold && !avoidFold.dataset.ready) {
     avoidFold.open = avoidNames.length > 0 && avoidNames.length <= LONG_LIST;
@@ -529,21 +528,6 @@ function carLine(statuses) {
   if (closed) lines.push("Do not drive a passenger car. Half the centerline is at or above 0.30 m.");
   if (closed < statuses.length) lines.push("A passenger car can still pass.");
   return lines.join(" ");
-}
-
-function showShare(row) {
-  const line = document.getElementById("share-line");
-  if (!line) return;
-  const affected = row.n_assumed_closed;
-  const open = row.n_still_open;
-  if (typeof affected !== "number" || typeof open !== "number" || affected + open === 0) {
-    line.textContent = "The affected share is not saved for this mark.";
-    return;
-  }
-  const counted = affected + open;
-  const percent = (100 * affected) / counted;
-  const shown = percent >= 10 ? String(Math.round(percent)) : percent.toFixed(1);
-  line.textContent = affected + " of " + counted + " centerlines are affected (" + shown + "% of affected plus still open). Avoid those roads.";
 }
 
 function blurbForRoads(layers) {

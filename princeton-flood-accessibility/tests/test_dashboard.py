@@ -317,7 +317,10 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "Surveyed high-water marks outside Princeton, not Ida's flood on Princeton roads." not in html
         assert "CLIMATE CONTEXT" in html
         assert "Although our model does not directly account for these climate drivers" in html
-        assert html.index('id="cost-line"') < html.index('id="climate-note"')
+        assert "This rise" not in html
+        assert "Damage cost is not estimated." not in html
+        assert 'id="share-line"' not in html
+        assert 'id="cost-line"' not in html
         assert html.index('id="climate-note"') < html.index("Sources")
         assert "What this is" not in html
         assert "Affected means assumed closed" not in html
@@ -408,9 +411,6 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert 'id="map-blurb"' in html
         assert 'id="avoid-query"' in html
         assert 'id="open-query"' in html
-        assert 'id="share-line"' in html
-        assert html.index('id="share-line"') < html.index("Sources")
-        assert "Damage cost is not estimated." in html
         assert "Mckenna Crocker and Annie Huettel." in html
         assert "USGS 3DEP" in html
         assert "More detail" not in html

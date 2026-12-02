@@ -118,7 +118,7 @@ The banner in `web/index.html` says: “Each mark is a chosen rise already compu
 
 - The rises are the labeled 3DEP scenario. `hurricane_ida_depth` stays false. No Ida depth is assigned to a Princeton road.
 - The nine marks are not interpolated and are not a forecast.
-- The page has no past-events menu. Under “This rise,” a climate-context paragraph says El Niño, La Niña, and more intense rainfall are not in the model. That paragraph does not change the rise, the map, or which roads close. `enso_scales_depths` stays false.
+- The page has no past-events menu. A climate-context paragraph says El Niño, La Niña, and more intense rainfall are not in the model. That paragraph does not change the rise, the map, or which roads close. `enso_scales_depths` stays false.
 - No published Princeton rainfall-change factor is in this repository, and none is applied to a road depth. The NJDEP record in `src/geospatial/flood_catalog.py` is a Blue Acres mention of a Manville Borough Ida depth grid. No raster from that page was found, it was not sampled, and it is not a Princeton road depth.
 - NJDOT AADT values are not copied onto centerlines. `accessibility.py` snaps each station record to the nearest centerline and records whether that centerline is assumed closed. `aadt_summed` is false. The values are not a count of travelers.
 - The 139 USGS Ida high-water marks are outside Princeton. The saved count inside the municipal boundary is 0. The nearest is 2,269.7 m outside. The page does not draw them, and no mark height is a road depth.

@@ -487,12 +487,12 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
   padding: 0.45rem 0.6rem;
 }
 
-.rise-summary {
+.climate {
   margin-top: 2.2rem;
   max-width: 42rem;
 }
 
-.rise-summary h2 {
+.climate-heading {
   margin-bottom: 0.35rem;
   color: var(--navy);
   font-size: 0.78rem;
@@ -500,18 +500,10 @@ button.road-link[aria-pressed="true"] { background: #f3efe4; }
   text-transform: uppercase;
 }
 
-.rise-summary p + p { margin-top: 0.35rem; }
-
-.climate-heading {
-  margin-top: 1.5rem;
-}
-
 #climate-note {
   margin-top: 0.45rem;
   max-width: 42rem;
 }
-
-#cost-line { color: var(--muted); }
 
 .name-fold { margin-top: 0.7rem; }
 
