@@ -1,0 +1,181 @@
+{
+  "pairs": [
+    {
+      "origin": "Princeton House Behavioral Health",
+      "destination": "Princeton High School"
+    },
+    {
+      "origin": "Princeton House Behavioral Health",
+      "destination": "Princeton Fire Department"
+    },
+    {
+      "origin": "Princeton House Behavioral Health",
+      "destination": "Princeton Police"
+    },
+    {
+      "origin": "Princeton House Behavioral Health",
+      "destination": "Princeton Municipal Building - Witherspoon Hall"
+    },
+    {
+      "origin": "Princeton High School",
+      "destination": "Princeton Fire Department"
+    },
+    {
+      "origin": "Princeton High School",
+      "destination": "Princeton Police"
+    },
+    {
+      "origin": "Princeton High School",
+      "destination": "Princeton Municipal Building - Witherspoon Hall"
+    },
+    {
+      "origin": "Princeton Fire Department",
+      "destination": "Princeton Police"
+    },
+    {
+      "origin": "Princeton Fire Department",
+      "destination": "Princeton Municipal Building - Witherspoon Hall"
+    },
+    {
+      "origin": "Princeton Police",
+      "destination": "Princeton Municipal Building - Witherspoon Hall"
+    }
+  ],
+  "stages": {
+    "0.00": [
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "same_node"
+    ],
+    "0.25": [
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "same_node"
+    ],
+    "0.50": [
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "same_node"
+    ],
+    "0.75": [
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "same_node"
+    ],
+    "1.00": [
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "same_node"
+    ],
+    "1.25": [
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "same_node"
+    ],
+    "1.50": [
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "same_node"
+    ],
+    "1.75": [
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "same_node"
+    ],
+    "2.00": [
+      "disconnected",
+      "disconnected",
+      "disconnected",
+      "disconnected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "connected",
+      "same_node"
+    ]
+  },
+  "places": {
+    "Princeton Fire Department": {
+      "lon": -74.66382315675105,
+      "lat": 40.3601579,
+      "osm_id": 554927128
+    },
+    "Princeton High School": {
+      "lon": -74.6553754229873,
+      "lat": 40.357859,
+      "osm_id": 7201592
+    },
+    "Princeton House Behavioral Health": {
+      "lon": -74.6536673729132,
+      "lat": 40.38834555,
+      "osm_id": 484721480
+    },
+    "Princeton Municipal Building - Witherspoon Hall": {
+      "lon": -74.665045950754,
+      "lat": 40.3604872,
+      "osm_id": 637402449
+    },
+    "Princeton Police": {
+      "lon": -74.6649259,
+      "lat": 40.3606812,
+      "osm_id": 1424838108
+    }
+  }
+}
