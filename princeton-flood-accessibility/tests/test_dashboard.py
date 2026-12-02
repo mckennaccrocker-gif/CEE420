@@ -302,8 +302,20 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert 'aria-pressed="false"' in html
         assert "Choose a route on the map" in html
         assert html.index('id="directions"') < html.index('id="map-wrap"')
-        assert "Where not to go" in html
-        assert "Which roads stay open" in html
+        assert "Road Network Status" in html
+        assert "Explore road availability under the selected flood scenario." in html
+        assert "Modeled road closures" in html
+        assert "15 Closed road segments" in html
+        assert "Excluded from route calculations." in html
+        assert 'placeholder="Search closed roads"' in html
+        assert "View closed roads" in html
+        assert "Modeled open roads" in html
+        assert "946 Open road segments" in html
+        assert "Available for route calculations." in html
+        assert 'placeholder="Search open roads"' in html
+        assert "View open roads" in html
+        assert "Where not to go" not in html
+        assert "Which roads stay open" not in html
         static = json.loads((project_root / "web" / "data" / "summary.json").read_text(encoding="utf-8"))
         static_row = next(item for item in static["stages"] if item["id"] == "0.25")
         assert static["hurricane_ida_depth"] is False
@@ -315,7 +327,7 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert closed_at_two["n_assumed_closed"] == 90
         assert 'href="styles.css"' in html
         assert 'class="warning-split"' in html
-        assert html.index("Where not to go") < html.index('id="map-wrap"')
+        assert html.index("Road Network Status") < html.index('id="map-wrap"')
         assert html.index("Hospital, fire, and police") < html.index('id="map-wrap"')
         css = (project_root / "web" / "styles.css").read_text(encoding="utf-8")
         assert "position: sticky" in css
@@ -355,6 +367,9 @@ def test_server_serves_the_scenario_summary(settings: dict, project_root: Path) 
         assert "setStage(nearestStageId(slider.value))" in script
         assert "Affected / do not use" in script
         assert "still open" in script
+        assert "function segmentLine" in script
+        assert 'segmentLine(row.n_assumed_closed, "Closed")' in script
+        assert 'segmentLine(row.n_still_open, "Open")' in script
         assert "function inundatedKm" in script
         assert "function closedPercent" in script
         assert 'exposure_status === "scenario_depth"' in script

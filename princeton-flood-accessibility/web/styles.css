@@ -107,6 +107,31 @@ h1 {
 .answer-lead.alert { color: var(--red); }
 .answer-lead.open { color: var(--green); }
 
+.road-status-kicker {
+  margin-top: 1.15rem;
+  color: var(--navy);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.road-count {
+  margin-top: 0.25rem;
+  font-size: 1.6rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.road-count.closed { color: var(--red); }
+.road-count.open { color: var(--green); }
+
+.road-status-note {
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
 .name-list {
   list-style: none;
   margin: 0.7rem 0 0;

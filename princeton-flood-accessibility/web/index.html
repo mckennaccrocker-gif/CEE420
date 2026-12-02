@@ -80,27 +80,32 @@
       </div>
     </section>
 
-    <section class="answer" aria-label="Where not to go">
-      <h2>Where not to go</h2>
-      <label class="list-search" for="avoid-query">Search these roads
-        <input id="avoid-query" type="search" placeholder="Road name" autocomplete="off">
+    <section class="answer road-status" aria-label="Road network status">
+      <h2>Road Network Status</h2>
+      <p class="hint">Explore road availability under the selected flood scenario.</p>
+      <p class="road-status-kicker">Modeled road closures</p>
+      <p id="closed-count" class="road-count closed">15 Closed road segments</p>
+      <p class="road-status-note">Excluded from route calculations.</p>
+      <label class="list-search" for="avoid-query">
+        <input id="avoid-query" type="search" placeholder="Search closed roads" aria-label="Search closed roads" autocomplete="off">
       </label>
       <details id="avoid-fold" class="name-fold">
-        <summary>Road names</summary>
+        <summary>View closed roads</summary>
         <ul id="avoid-list" class="name-list"></ul>
+      </details>
+      <p class="road-status-kicker">Modeled open roads</p>
+      <p id="open-count" class="road-count open">946 Open road segments</p>
+      <p class="road-status-note">Available for route calculations.</p>
+      <label class="list-search" for="open-query">
+        <input id="open-query" type="search" placeholder="Search open roads" aria-label="Search open roads" autocomplete="off">
+      </label>
+      <details id="open-fold" class="name-fold">
+        <summary>View open roads</summary>
+        <ul id="open-list" class="name-list"></ul>
       </details>
     </section>
 
-    <section class="answer" id="stay-open" aria-label="Which roads stay open">
-      <h2>Which roads stay open</h2>
-      <p id="open-lead" class="answer-lead open">946 centerlines are still open. Send traffic there.</p>
-      <label class="list-search" for="open-query">Search these roads
-        <input id="open-query" type="search" placeholder="Road name" autocomplete="off">
-      </label>
-      <details id="open-fold" class="name-fold">
-        <summary>Road names</summary>
-        <ul id="open-list" class="name-list"></ul>
-      </details>
+    <section class="answer" id="stay-open" aria-label="Hospital, fire, and police">
       <h3>Hospital, fire, and police</h3>
       <p id="facility-note" class="hint">Hospital, fire, and police routes are already saved for every mark from 0 m to 2.0 m by 0.25 m. No route was added.</p>
       <ul id="facility-routes" class="summary-roads"></ul>

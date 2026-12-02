@@ -286,10 +286,10 @@ function affectedLead(count) {
   return count + " centerlines are affected. Do not use them.";
 }
 
-function openLead(count) {
-  if (count === null || count === undefined) return "The still-open count is not saved for this mark.";
-  if (count === 1) return "1 centerline is still open. Send traffic there.";
-  return count + " centerlines are still open. Send traffic there.";
+function segmentLine(count, state) {
+  const n = Number(count);
+  const noun = n === 1 ? "road segment" : "road segments";
+  return n + " " + state + " " + noun;
 }
 
 function namesFor(stageId, status) {
@@ -344,9 +344,11 @@ function fillNameList(list, names, status, query) {
 
 function showScenarioSummary(row) {
   const affected = document.getElementById("affected-lead");
-  const open = document.getElementById("open-lead");
+  const closed = document.getElementById("closed-count");
+  const open = document.getElementById("open-count");
   if (affected) affected.textContent = affectedLead(row.n_assumed_closed);
-  if (open) open.textContent = openLead(row.n_still_open);
+  if (closed) closed.textContent = segmentLine(row.n_assumed_closed, "Closed");
+  if (open) open.textContent = segmentLine(row.n_still_open, "Open");
   avoidNames = namesFor(row.id, "assumed_closed");
   openNames = namesFor(row.id, "accessible_routable");
   applyNameFilter("avoid");
